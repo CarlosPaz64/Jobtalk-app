@@ -20,4 +20,13 @@ declare module "react-native" {
     interface ImageProps {
         className?: string;
     }
+    interface KeyboardAvoidingViewProps {
+        className?: string;
+    }
+    interface ScrollViewProps {
+        className?: string;
+    }
+    interface SafeAreaViewProps {
+        className?: string;S
+    }
 }
