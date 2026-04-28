@@ -3,4 +3,7 @@ const { withNativeWind } = require('nativewind/metro-config');
 
 const config = getDefaultConfig(__dirname);
 
-module.exports = withNativeWind(config, { input: './global.css' });
+// Forzamos la exportación estilo CommonJS
+const finalConfig = withNativeWind(config, { input: './global.css' });
+
+module.exports = finalConfig;
