@@ -1,5 +1,4 @@
 /* Definición de las rutas de la app */
-// @ts-ignore
 import '../global.css';
 import React from 'react';
 import { Stack } from 'expo-router';
