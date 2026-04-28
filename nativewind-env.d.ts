@@ -1,4 +1,5 @@
 /* Definición de los tipos globales a usar de nativewind */
+declare module "*.css" {}
 import "react-native";
 
 declare module "react-native" {
@@ -27,6 +28,6 @@ declare module "react-native" {
         className?: string;
     }
     interface SafeAreaViewProps {
-        className?: string;S
+        className?: string;
     }
 }
