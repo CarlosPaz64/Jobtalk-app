@@ -16,6 +16,7 @@ export class ChatHttpRepository implements IChatRepository {
 
     async create(dto: { name: string; type: string; memberIds: string[] }): Promise<Chat> {
         const { data } = await apiClient.post('/chats', dto);
+        console.log('Create chat response:', JSON.stringify(data, null, 2));
         return data.data;
     }
 

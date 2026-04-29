@@ -99,16 +99,24 @@ export const CreateChatModal = ({
                         </AppText>
                         {users.map((user) => {
                             const isSelected = selectedIds.includes(user.id);
+                            // Extraemos el valor string de forma segura
+                            const userName = typeof user.name === 'object'
+                                ? (user.name as any).value ?? String(user.name)
+                                : String(user.name ?? '');
+                            const userEmail = typeof user.email === 'object'
+                                ? (user.email as any).value ?? String(user.email)
+                                : String(user.email ?? '');
+
                             return (
                                 <TouchableOpacity
                                     key={user.id}
                                     onPress={() => toggleUser(user.id)}
                                     className={`flex-row items-center p-3 rounded-xl mb-2 border ${isSelected ? 'bg-indigo-50 border-indigo-300' : 'bg-white border-gray-100'}`}
                                 >
-                                    <Avatar name={user.name} size="sm" />
+                                    <Avatar name={userName} size="sm" />
                                     <View className="flex-1 ml-3">
-                                        <AppText variant="label">{user.name}</AppText>
-                                        <AppText variant="caption">{user.email}</AppText>
+                                        <AppText variant="label">{userName}</AppText>
+                                        <AppText variant="caption">{userEmail}</AppText>
                                     </View>
                                     {isSelected && (
                                         <AppText className="text-indigo-500 font-bold">✓</AppText>
