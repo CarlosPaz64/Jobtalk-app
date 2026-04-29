@@ -20,7 +20,8 @@ interface AuthContextValue {
     isAuthenticated: boolean;
     isLoading: boolean;
     userId: string | null;
-    login: () => Promise<void>;
+    isAdmin: boolean;
+    login: (role?: string) => Promise<void>;
     logout: () => Promise<void>;
 }
 
@@ -32,6 +33,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [userId, setUserId] = useState<string | null>(null);
+    const [isAdmin, setIsAdmin] = useState(false);
 
     // Verificamos si hay sesión activa al arrancar
     useEffect(() => {
@@ -41,6 +43,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 // Intentamos obtener el token de acceso y el ID del usuario almacenados de forma segura
                 const token = await SecureStorage.get(CONFIG.TOKEN_KEYS.ACCESS);
                 const storedUserId = await SecureStorage.get('user_id');
+                const role = await SecureStorage.get('user_role');
+                setIsAdmin(role === 'admin');
 
                 // En caso de que ambos existan, se establece el estado de autenticación como verdadero, se guarda el ID del usuario en el estado y se conecta al socket para recibir actualizaciones en tiempo real.
                 if (token && storedUserId) {
@@ -61,10 +65,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     }, []);
 
     // Constante de función de login, que se memoriza utilizando useCallback para evitar recrearla en cada renderizado. Esta función intenta obtener el ID del usuario almacenado de forma segura, establece el estado de autenticación como verdadero, guarda el ID del usuario en el estado y conecta al socket para recibir actualizaciones en tiempo real.
-    const login = useCallback(async () => {
+    const login = useCallback(async (role?: string) => {
         const storedUserId = await SS.get('user_id');
         setUserId(storedUserId);
         setIsAuthenticated(true);
+        setIsAdmin(role === 'admin');
         await socketClient.connect();
     }, []);
 
@@ -83,7 +88,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     // Proporcionamos el estado de autenticación y las funciones de login y logout a los componentes hijos a través del contexto de autenticación.
     return (
         <AuthContext.Provider
-            value={{ isAuthenticated, isLoading, userId, login, logout }}
+            value={{ isAuthenticated, isLoading, userId, isAdmin, login, logout }}
         >
             {/* Proveedor de contexto de autenticación */}
             {children}
